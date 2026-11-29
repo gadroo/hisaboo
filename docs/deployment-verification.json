@@ -1,0 +1,71 @@
+{
+  "verifiedAt": "2026-11-29T18:34:19.741594+05:30",
+  "url": "https://hisaboo.vercel.app",
+  "businessUrl": "https://hisaboo.vercel.app/business.html",
+  "host": "Vercel Hobby, Container runtime",
+  "deploymentId": "dpl_F2rqqavdU3x93F9j3RTEqJFXvRQe",
+  "applicationSourceBaseline": "38e0c368afb9eb208da22757fb6b468723587ffa",
+  "runtimeCodeChanged": false,
+  "providerKeysLoaded": false,
+  "hostedSTT": "disabled",
+  "hostedTTS": "disabled",
+  "humanMicrophoneVerified": false,
+  "checks": {
+    "businessBrowser": {
+      "passed": true,
+      "count": 24,
+      "names": [
+        "empty starts: business and wage modes have no fabricated records",
+        "business profile",
+        "parties: customer, supplier, both-role, same name disambiguation, formula-like name",
+        "items: tracked with opening stock, fractional unit, service",
+        "sale: pick customer by disambiguating label, fractional qty, partial received",
+        "unknown amount is not guessed: missing price and received-now are errors",
+        "purchase from supplier, partial payment, supplier direction",
+        "party with both roles keeps customer and supplier accounts apart",
+        "receipt applies to oldest invoice; over-receipt stays as advance",
+        "correction creates revision 2 and restocks/destocks the difference",
+        "void a paid sale: goods reversed, no refund invented, receipts stay as credit; double void blocked",
+        "statement CSV export is real, escaped and formula-safe",
+        "two tabs: stale correction and last-stock depletion are refused atomically",
+        "CSV import: mapping, preview, formula/duplicate handling, atomic confirm, retry is a no-op",
+        "backup: download, tampered file rejected, hostile JSON harmless, restore onto itself is idempotent",
+        "restore into an EMPTY disposable book recreates parties, sales and stock",
+        "print: printable invoice DOM and real browser print-to-PDF",
+        "print: a void document is labelled VOID",
+        "OCR: real Tesseract.js reads a rendered synthetic invoice image and the candidates are reviewable",
+        "OCR: rotated image is read with the rotate option; mismatch and ambiguous date are surfaced",
+        "OCR/PDF: unsupported, oversize, corrupt and password-less garbage files fail safely",
+        "PDF: text PDF (the printed invoice) is read from its text layer, no OCR",
+        "PDF: scanned (image-only) PDF falls back to local OCR with page limits",
+        "OCR: cancel stops a running scan and keeps nothing"
+      ]
+    },
+    "wageBrowser": {
+      "passed": true,
+      "count": 4,
+      "names": [
+        "Typed words produce a reviewable draft, not an automatic save",
+        "Explicit confirmation saves correct earned, received and due amounts",
+        "Saved wage record survives reload in the disposable browser",
+        "No ledger upload, provider POST or page error"
+      ]
+    },
+    "anonymousHTTP": {
+      "passed": true,
+      "count": 14
+    },
+    "runtimePagesAndVendorAssets": {
+      "passed": true,
+      "count": 22,
+      "method": "Anonymous fetch SHA-256 compared to deployment source"
+    }
+  },
+  "testData": "Fictional records in disposable browser profiles. Wage records stayed local; no ledger upload observed. No live speech-provider accuracy test.",
+  "limitations": [
+    "Browser-owned unencrypted IndexedDB, no cloud account or automatic backup",
+    "Hosted paid speech is disabled on the unauthenticated public demo",
+    "OCR exercised synthetic English invoices, not arbitrary photos or broad Hindi OCR accuracy",
+    "Vercel ignores the Docker HEALTHCHECK in OCI format; external HTTP and browser checks were used"
+  ]
+}

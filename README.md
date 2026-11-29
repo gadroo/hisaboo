@@ -2,6 +2,21 @@
 
 hisaboo keeps a worker's wage notebook and a small merchant's business book in the browser. Speak or type an entry, check the draft, then confirm it. The two books have separate journals. An employer balance never becomes a customer or supplier balance.
 
+## Live demo
+
+- Wage notebook: [hisaboo.vercel.app](https://hisaboo.vercel.app/)
+- Business book: [hisaboo.vercel.app/business.html](https://hisaboo.vercel.app/business.html)
+
+The demo runs the application's Docker container on Vercel's Hobby plan. No paid speech-provider keys are loaded. Hosted transcription and spoken replies are explicitly disabled; browser recognition remains a separate, user-selected option and is not a verified human-microphone test.
+
+Records still belong to this browser and origin, not a cloud account. The live site does not share records with localhost. Export your own backups before clearing browser data.
+
+### Deploy your own copy on Vercel
+
+`vercel.json` selects the Container preset. Set `HOST=0.0.0.0`, `PORT=8040`, and `HISABOO_ALLOWED_HOSTS` to your own production hostname. Set both `HISABOO_STT_PROVIDER=none` and `HISABOO_TTS_PROVIDER=none` for a public keyless demo. Do not load paid provider keys into an unauthenticated public deployment. Then use `vercel deploy --prod` in the project directory.
+
+The published demo passed the 24 business-browser checks against its real HTTPS origin, including sales, payments, stock conflicts, backup/restore, invoice printing, local image OCR and PDF imports. These checks use disposable browser records; they do not establish real speech recognition or arbitrary-photo OCR accuracy.
+
 ## Run locally
 
 Use Python 3.12 and a modern browser. The application needs no Python packages, Node installation, account, or API key to start.
