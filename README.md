@@ -107,7 +107,7 @@ No key is required for keyless startup. Compose forwards optional provider keys 
 
 Then open `http://127.0.0.1:8040` (wage notebook) or `http://127.0.0.1:8040/business.html`. `curl -s http://127.0.0.1:8040/api/voice/status` should report `"configured":false` until you supply a provider key.
 
-**Container status:** A separate Docker Compose build and keyless startup check is required; `verify.py` alone does not prove container execution. An optional GitHub Actions template is provided at `ci/github-actions.yml`. A repository owner can enable it under `.github/workflows/ci.yml` with the appropriate GitHub permission. This repository does not claim an Actions run that has not happened. Still unverified: human microphone and Hindi voice approval, live alternate-provider (OpenAI) behaviour, and wider OCR accuracy. Hosted speech is optional and unconfigured by default.
+**Container verified:** The published application was built and started with real Docker Compose on Debian 13 ARM64, with no `.env` or provider keys. Both app pages and checked assets passed 46 HTTP assertions. See `docs/container-verification.json` for the tested source commit and environment. `verify.py` alone is not the Docker gate. An optional GitHub Actions template is provided at `ci/github-actions.yml`; no unexecuted Actions result is claimed. Still unverified: human microphone and Hindi voice approval, live alternate-provider (OpenAI) behaviour, and wider OCR accuracy. Hosted speech is optional and unconfigured by default.
 
 ## Licence and credits
 

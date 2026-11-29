@@ -25,11 +25,15 @@ This is NOT a real-human microphone, accent or noise test, and says nothing abou
 - Keyed server: no microphone before the privacy checkbox; disclosure names Sarvam; recording state visible; cancel does not upload and releases the track; finish uploads to the same-origin route and releases the track; transcription never saves; voice sample failure leaves "Use this voice" locked and writes nothing.
 - The microphone permission prompt was auto-accepted by Chrome's fake-UI flag in the disposable profile. A real person granting a real microphone is still untested.
 
+## Docker Compose (2026-11-29)
+
+Docker passed a real build, keyless startup and 46 HTTP assertions on Debian 13 ARM64. The evidence is `docs/container-verification.json`, bound to the tested source commit. This was an isolated local Docker test, not a claimed CI run. Both app pages and checked assets matched the frozen source bytes. No `.env` or non-empty provider key was present.
+
 ## Still unverified
 
 - Real human microphone recording, accents and noise.
 - Hindi voice quality/accent approval: the synthetic samples in `web/samples/` need a human listener.
-- Docker: a real `docker compose` build and keyless startup check is a separate gate. The optional template `ci/github-actions.yml` can run that gate when enabled by the repository owner. This file does not claim an unexecuted CI result. Physical-device layout remains unverified; only viewport sizes were exercised in browser.
+- Physical-device layout; only viewport sizes were exercised in browser.
 - hosted `ogg` and `mp4` uploads against the real provider (WAV and WebM were exercised live; the others only against the stub).
 
 ## Second fix pass (review-2): provider binding, numbering, imports, voice preference
@@ -39,4 +43,4 @@ Run serially on the committed tree (logs were kept outside this repository):
 - Node 175 pass, Python 57 pass, `npm run check` and `python3 verify.py` (keyless start) pass, `scripts/vendor.py --check` ok (21 files).
 - Browser (headless Chrome for Testing, fake microphone, DUMMY provider keys, no live provider call): `business-e2e` 24/24, `business-voice` 11/11, new `provider-binding` 9/9. `provider-binding` drives real wage and business pages against the real `run.py` and restarts it with a different STT/TTS provider while the pages (and a recording) stay open: the request names the consented provider, the server answers 409, nothing is retried or sent to the new vendor, consent / spoken replies are withdrawn. It also covers the legacy-voice migration read by both pages, the crafted-backup restore through the real restore UI, repeated unreferenced import rows, and two real tabs over one IndexedDB.
 - Transcribe requests that would have reached a provider are answered inside the page; the provider-mismatch guard fires before any upstream call. This does not prove provider behaviour, a person speaking, or microphone permission.
-- Still not verified: Docker, a real human microphone/voice listening check, and any live call to the alternate (OpenAI) provider. The wage-page injected UI script (`tests/browser-flow.js`) was not re-run; the wage hosted-voice flows are covered by `provider-binding` instead.
+- Still not verified: a real human microphone/voice listening check and any live call to the alternate (OpenAI) provider. The wage-page injected UI script (`tests/browser-flow.js`) was not re-run; the wage hosted-voice flows are covered by `provider-binding` instead. Docker was verified separately after this code-review checkpoint, as recorded above.

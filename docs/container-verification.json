@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "verified_at": "2026-11-29T14:05:28+0530",
+  "source_commit": "4164ef787c13a0cff38c60b5efb154dfa2540c96",
+  "source_tree": "f36e39ab844023400cc4bddf59c97532f89f2c84",
+  "environment": {
+    "os": "Debian GNU/Linux 13",
+    "architecture": "aarch64",
+    "docker_engine": "26.1.5+dfsg1",
+    "docker_compose": "2.26.1-4"
+  },
+  "execution": [
+    "docker compose config",
+    "docker compose build",
+    "docker compose up -d",
+    "HTTP checks against the published 127.0.0.1:8040 port inside the isolated guest",
+    "docker compose down with no containers left running"
+  ],
+  "http_checks_passed": 46,
+  "verified": [
+    "Both wage and business pages return HTTP 200 and actual application HTML",
+    "Served pages and checked assets match the frozen source bytes",
+    "Voice status returns JSON with every configured flag false",
+    "No .env file or non-empty provider keys are present",
+    "The application container is running as non-root with a read-only root filesystem",
+    "The host and guest source SHA-256 manifests match",
+    "The input tree matches the tested Git tree"
+  ],
+  "limits": [
+    "This is a real local isolated Docker test, not a GitHub Actions run",
+    "Human microphone and Hindi voice quality are not established",
+    "Hosted provider calls were not made during this check",
+    "Only the stated Linux ARM64 environment was exercised"
+  ]
+}
