@@ -1,0 +1,20 @@
+{
+  "name": "hisaboo",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py'",
+    "check": "node --check web/core.js && node --check web/parser.js && node --check web/speech.js && node --check web/recorder.js && node --check web/voice-client.js && node --check web/voice-pref.js && node --check web/app.js",
+    "vendor:check": "python3 scripts/vendor.py --check",
+    "verify": "python3 verify.py",
+    "start": "python3 run.py"
+  },
+  "devDependencies": {
+    "puppeteer-core": "24.43.1"
+  }
+}

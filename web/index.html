@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe2">
+  <meta name="description" content="hisaboo: a private wage notebook you keep in this browser. Speak or type, check, then save.">
+  <title>hisaboo — आपकी मज़दूरी की निजी नोटबुक</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./biz.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">सीधे मुख्य हिस्से पर जाएँ · Skip to main content</a>
+  <header class="topbar">
+    <a class="brand" href="#main" aria-label="hisaboo home">
+      <span class="brand-mark" aria-hidden="true">ह</span>
+      <span><strong>hisaboo</strong><small>आपकी निजी नोटबुक · your private notebook</small></span>
+    </a>
+    <nav class="mode-switch" aria-label="Mode">
+      <a href="./index.html" aria-current="page" data-testid="mode-wages">Personal wages</a>
+      <a href="./business.html" data-testid="mode-business">Business</a>
+    </nav>
+    <label class="language-control" for="language">Language <span class="sr-only">बोलने की भाषा</span>
+      <select id="language" data-testid="language">
+        <option value="hi-IN">हिन्दी / Hinglish</option>
+        <option value="en-IN">English</option>
+      </select>
+    </label>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">बोलिए या लिखिए।<br class="mobile-break"> जाँचिए। फिर सेव कीजिए।</h1>
+      <p class="intro-copy">काम, मिले पैसे और बाकी रकम — सिर्फ़ आपकी saved entries से। <span>Speak or type, check, then save.</span></p>
+    </section>
+
+    <section class="at-a-glance" aria-labelledby="glance-title">
+      <h2 id="glance-title" class="sr-only">Saved notebook at a glance</h2>
+      <div class="glance-tile"><span>कमाया · Work earned</span><strong id="sum-earned">—</strong></div>
+      <div class="glance-tile"><span>मिला · Money received</span><strong id="sum-received">—</strong></div>
+      <div class="glance-tile glance-pending"><span>बाकी · Pending</span><strong id="sum-pending">—</strong></div>
+      <div class="glance-tile glance-advance" id="advance-tile" hidden><span>ज़्यादा मिला · Advance</span><strong id="sum-advance">—</strong></div>
+      <p id="glance-note" class="glance-note">अभी कोई saved entry नहीं, इसलिए कोई रकम नहीं. Nothing is shown until you save an entry.</p>
+    </section>
+
+    <section class="privacy-note" aria-label="Privacy information">
+      <span class="privacy-icon" aria-hidden="true">i</span>
+      <p><strong>नोटबुक इसी browser में रहती है.</strong> यह encrypted या backed-up नहीं है; shared phone पर दूसरे लोग इसे देख सकते हैं, और browser data मिटाने से entries जा सकती हैं. <strong>Hosted voice:</strong> <span id="voice-intro">जब आप mic दबाते हैं और hosted mode चुना है, सिर्फ़ वही recording इस server की चुनी speech service को भेजी जाती है (नाम नीचे दिखता है); ledger कभी नहीं भेजा जाता.</span> Typing में कुछ बाहर नहीं जाता. Spoken replies बंद रहती हैं जब तक आप चालू न करें. यह आपका personal record है, official wage slip नहीं.</p>
+    </section>
+
+    <section class="workspace" aria-label="hisaboo notebook">
+      <div class="entry-column">
+        <section class="card capture-card" aria-labelledby="capture-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">1 · बताइए</p><h2 id="capture-title">नई entry</h2></div>
+            <span id="draft-state" class="state-chip" data-state="empty" role="status">खाली · No draft</span>
+          </div>
+          <p class="helper">काम या मिले पैसों की बात बोलें या लिखें। कुछ भी अपने-आप save नहीं होगा.</p>
+          <label class="field-label" for="transcript">आपकी बात <span>Your words — you can edit them</span></label>
+          <textarea id="transcript" rows="3" maxlength="2000" placeholder="जैसे: Ramesh ke yahan 3 din kaam kiya, 700 roz. 1000 mile."></textarea>
+          <div class="capture-actions">
+            <button id="mic" class="button button-mic" type="button" aria-pressed="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"></path></svg><span id="mic-label">बोलकर बताएं · Speak</span></button>
+            <button id="stop" class="button button-stop" type="button" hidden>रोकें · Stop</button>
+            <button id="discard-recording" class="button button-quiet" type="button" hidden>Recording रद्द करें · Cancel</button>
+            <button id="interpret" class="button button-outline" type="button">लिखी बात समझें <span>Use typed words</span></button>
+          </div>
+          <p id="capture-state" class="capture-state" role="status" aria-live="polite"></p>
+
+          <fieldset class="voice-source">
+            <legend>Voice input · बोलने का तरीका</legend>
+            <label class="field-label" for="input-mode">किससे सुनवाएँ?
+              <select id="input-mode">
+                <option value="hosted">Hosted transcription — recording server की चुनी speech service को जाती है</option>
+                <option value="browser">Browser recognition — browser की अपनी voice service</option>
+              </select>
+            </label>
+            <p id="input-mode-note" class="mode-note"></p>
+            <div class="voice-consent-row">
+              <input id="voice-consent" type="checkbox">
+              <label id="voice-consent-label" for="voice-consent">मैं समझता/समझती हूँ: mic दबाने पर मेरी आवाज़ की recording online भेजी जाएगी (hosted mode में server की चुनी speech service को). मेरी entry तभी save होगी जब मैं confirm करूँ. नोटबुक मेरे browser में ही रहती है.</label>
+            </div>
+          </fieldset>
+
+          <details id="voice-settings" class="voice-settings">
+            <summary>Spoken replies · जवाब सुनना <span id="voice-summary-state">बंद · Off</span></summary>
+            <p class="mode-note">डिफ़ॉल्ट रूप से बंद. चालू करने पर रकम और employer का नाम बोला जा सकता है — आसपास के लोग सुन सकते हैं. Off by default; when on, amounts and names may be spoken aloud.</p>
+            <label class="field-label" for="voice-output">जवाब कैसे सुनें · Read replies aloud
+              <select id="voice-output">
+                <option value="off" selected>बंद · Off (default)</option>
+                <option value="hosted">Hosted voice — नीचे आवाज़ चुनें</option>
+                <option value="browser">Browser voice</option>
+              </select>
+            </label>
+            <label class="field-label" for="hosted-voice">Hosted आवाज़ · Voice
+              <select id="hosted-voice"><option value="">Voice list loading…</option></select>
+            </label>
+            <div class="audition-row">
+              <button id="voice-sample" class="button button-outline" type="button" disabled>नमूना सुनें · Listen to sample</button>
+              <button id="voice-choose" class="button button-quiet" type="button" disabled>यही आवाज़ चुनें · Use this voice</button>
+            </div>
+            <p class="mode-note">Sample में आपका कोई हिसाब नहीं होता, और इससे कोई entry save या बदली नहीं जाती. आवाज़ सुनकर ही चुनें — quality की जाँच अभी इंसानी कानों से बाकी है. A sample is generic text only and never touches your notebook.</p>
+            <p id="voice-availability" class="voice-availability" role="status" aria-live="polite">Voice options are being checked.</p>
+          </details>
+
+          <button id="try-example" class="text-button" type="button">Try example · सिर्फ़ unsaved draft</button>
+          <p id="interim" class="interim" aria-live="polite"></p>
+          <p id="assistant-response" class="assistant-response" role="status" aria-live="polite">काम या मिले पैसों का हिसाब बताएँ। पहले details जाँचेंगे, फिर आपकी हाँ पर सेव करेंगे।</p>
+        </section>
+
+        <section class="card form-card" aria-labelledby="details-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">2 · जाँचिए</p><h2 id="details-title">आपके बताए हुए details</h2></div>
+          </div>
+          <p id="edit-context" class="edit-context" hidden></p>
+          <div class="form-grid">
+            <label class="field-label span-two" for="form-employer">Employer / काम की जगह
+              <input id="form-employer" type="text" maxlength="80" autocomplete="organization" placeholder="नाम या पहचान">
+              <span class="field-error" data-error="employer"></span>
+            </label>
+            <label class="field-label" for="form-kind">Entry किसकी है?
+              <select id="form-kind"><option value="work">काम · Work</option><option value="payment">मिले पैसे · Payment</option></select>
+              <span class="field-error" data-error="kind"></span>
+            </label>
+            <label class="field-label" for="form-date">Entry की तारीख <span>Notebook entry date</span>
+              <input id="form-date" type="date">
+              <span class="field-error" data-error="date"></span>
+            </label>
+            <div id="work-fields" class="work-fields span-two">
+              <label class="field-label" for="form-days">कितने दिन? <span>Half-day allowed</span>
+                <input id="form-days" type="number" min="0.5" max="365" step="0.5" inputmode="decimal" placeholder="जैसे 3 या 2.5">
+                <span class="field-error" data-error="days"></span>
+              </label>
+              <label class="field-label" for="form-rate">रोज़ का rate · ₹/दिन
+                <input id="form-rate" type="text" inputmode="decimal" placeholder="जैसे 700">
+                <span class="field-error" data-error="rate"></span>
+              </label>
+            </div>
+            <label class="field-label span-two" for="form-received">इस entry में कितने रुपये मिले? <span>अगर नहीं मिले, साफ़ तौर पर 0 लिखें</span>
+              <div class="money-input"><span aria-hidden="true">₹</span><input id="form-received" type="text" inputmode="decimal" placeholder="मालूम नहीं तो अनुमान न लगाएँ"></div>
+              <span class="field-error" data-error="received"></span>
+            </label>
+            <label class="field-label span-two" for="form-note">अपनी note <span>Optional · आपके अपने शब्द</span>
+              <textarea id="form-note" rows="2" maxlength="300" placeholder="कोई और ज़रूरी बात"></textarea>
+              <span class="field-error" data-error="note"></span>
+            </label>
+          </div>
+          <p class="date-caution">तारीख आपकी notebook entry की है—यह इस बात का proof नहीं कि कई दिन का काम इसी तारीख़ को हुआ.</p>
+          <div class="review-actions">
+            <button id="review" class="button button-primary" type="button">Review this entry <span>पहले जाँचें</span></button>
+            <button id="cancel" class="button button-quiet" type="button" hidden>रद्द करें · Cancel</button>
+          </div>
+          <div id="review-panel" class="review-panel" hidden>
+            <p class="eyebrow">3 · आप क्या save करने वाले हैं</p>
+            <div id="review-summary" class="review-summary"></div>
+            <p class="review-warning">यह आपका personal record है, official wage slip या independent proof नहीं.</p>
+            <button id="confirm" class="button button-confirm" type="button">हाँ, save करें · Confirm save</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="book-column">
+        <section class="card balance-card" aria-labelledby="balance-title">
+          <div class="section-heading"><div><p class="eyebrow">खाता · account</p><h2 id="balance-title">किसका हिसाब?</h2></div><span class="saved-count" id="saved-count">0 saved</span></div>
+          <label class="field-label" for="employer-filter">Notebook खोलें · Open an employer account
+            <select id="employer-filter"><option value="">Employer चुनें</option></select>
+          </label>
+          <div class="balance-numbers" aria-live="polite">
+            <div><span>कमाया · Earned</span><strong id="balance-earned">—</strong></div>
+            <div><span>मिला · Received</span><strong id="balance-received">—</strong></div>
+            <div class="balance-net-row"><span id="balance-label">बाकी · Remaining</span><strong id="balance-net">—</strong></div>
+          </div>
+          <p id="query-response" class="query-response" aria-live="polite">किसी employer को चुनें. खाली notebook में कोई balance नहीं है. सिर्फ़ saved entries गिनी जाती हैं; यह कानूनी देनदारी का फैसला नहीं.</p>
+          <div class="secondary-actions">
+            <button id="download" class="button button-outline" type="button" disabled>Statement डाउनलोड</button>
+            <button id="backup" class="button button-outline" type="button">Journal JSON डाउनलोड</button>
+          </div>
+          <p class="export-note">Downloads में निजी जानकारी होगी. इस build में JSON restore की सुविधा नहीं है.</p>
+        </section>
+        <section class="card records-card" aria-labelledby="records-title">
+          <div class="section-heading"><div><p class="eyebrow">journal</p><h2 id="records-title">Saved entries</h2></div></div>
+          <div id="records-list" class="records-list"><p class="empty-state">अभी कोई entry नहीं. आपकी notebook खाली है—जब तैयार हों, ऊपर से शुरू करें.</p></div>
+        </section>
+        <section id="history-section" class="card history-card" aria-labelledby="history-title" hidden>
+          <div class="section-heading"><div><p class="eyebrow">बदलावों का record</p><h2 id="history-title">Entry history</h2></div></div>
+          <ol id="history-list" class="history-list"></ol>
+        </section>
+      </aside>
+    </section>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="messages" class="sr-only" aria-live="assertive"></div>
+  </main>
+  <footer><span>hisaboo</span><span>आपका हिसाब, आपकी मर्ज़ी से. Personal record, not payroll or proof.</span></footer>
+</body>
+</html>

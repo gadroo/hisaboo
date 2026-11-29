@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe2">
+  <meta name="description" content="hisaboo Business: parties, stock, invoices, bills, receipts and statements kept privately in this browser.">
+  <title>hisaboo Business — sales, purchases, stock and party accounts</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./biz.css">
+  <script type="module" src="./biz-app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to main content</a>
+  <div class="app-chrome">
+    <header class="topbar">
+      <a class="brand" href="./business.html" aria-label="hisaboo Business home">
+        <span class="brand-mark" aria-hidden="true">ह</span>
+        <span><strong>hisaboo</strong><small>Business · your private book</small></span>
+      </a>
+      <nav class="mode-switch" aria-label="Mode">
+        <a href="./index.html" data-testid="mode-wages">Personal wages</a>
+        <a href="./business.html" aria-current="page" data-testid="mode-business">Business</a>
+      </nav>
+    </header>
+    <nav id="tabs" class="tabs" aria-label="Business sections"></nav>
+    <p id="db-banner" class="db-banner" hidden></p>
+  </div>
+  <main id="app" tabindex="-1"><p class="empty-state">Loading your business book…</p></main>
+  <section id="print-area" class="print-area" aria-label="Printable document" hidden></section>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <footer class="app-chrome"><span>hisaboo Business</span><span>Personal bookkeeping records. Not tax software, not bank-verified, not legal proof.</span></footer>
+</body>
+</html>

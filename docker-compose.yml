@@ -1,0 +1,28 @@
+# The port is published on loopback only. Do not publish it publicly while a paid key is loaded.
+services:
+  notebook:
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:8040:8040"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8040"
+      # Optional. Pass at runtime, e.g. SARVAM_API_KEY=... docker compose up. Never commit it.
+      SARVAM_API_KEY: "${SARVAM_API_KEY:-}"
+      # Optional alternate provider path (contract-tested only; never live-verified). Choose STT and TTS independently.
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      # Bare aliases and the HISABOO_-prefixed names; the app gives the prefixed ones precedence.
+      # Blank means unset, so an empty prefixed value never overrides a bare one.
+      STT_PROVIDER: "${STT_PROVIDER:-}"
+      TTS_PROVIDER: "${TTS_PROVIDER:-}"
+      HISABOO_STT_PROVIDER: "${HISABOO_STT_PROVIDER:-}"
+      HISABOO_TTS_PROVIDER: "${HISABOO_TTS_PROVIDER:-}"
+      HISABOO_ALLOWED_HOSTS: "${HISABOO_ALLOWED_HOSTS:-}"
+      HISABOO_VOICE_RPM: "${HISABOO_VOICE_RPM:-}"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"

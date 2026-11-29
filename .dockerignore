@@ -1,0 +1,9 @@
+.git
+.audit
+.worktrees
+node_modules
+__pycache__
+.env
+.env.*
+tests
+BRIEF.md
